@@ -31,7 +31,7 @@ export default function App() {
 
           {/* Default redirect */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<main className="p-8"><h1>Page not found</h1><a href="/">Return to InsightHub</a></main>} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

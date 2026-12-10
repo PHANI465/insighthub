@@ -33,7 +33,7 @@ export default function LoginPage() {
         if (err.response?.status === 401) {
           setError('Invalid username or password.')
         } else if (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
-          setError('Cannot reach the backend. Is the FastAPI server running on port 8000?')
+          setError('Account sign-in is temporarily unavailable. You can still explore the sample dashboard.')
         } else {
           const detail = (err.response?.data as { detail?: string } | undefined)?.detail
           setError(detail ?? 'Login failed. Please try again.')
@@ -63,28 +63,24 @@ export default function LoginPage() {
           <p className="mt-1 text-sm text-slate-400">Business Analytics Platform</p>
         </div>
 
-        {/* Demo Banner */}
-        <div className="mb-4 rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-center backdrop-blur-sm">
+        <div className="mb-4 rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3">
           <p className="text-sm text-blue-200">
-            <span className="font-semibold">Portfolio demo.</span> The backend may be temporarily
-            offline.{' '}
-            <a
-              href="https://github.com/Phani465/insighthub#screenshots"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-white"
-            >
-              Screenshots of all features
-            </a>{' '}
-            are available in the README.
+            Explore sales, customer analytics, and support operations with sample data.
+            The demo runs without an account.
           </p>
+          <button
+            type="button"
+            onClick={handleGuestLogin}
+            className="mt-4 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            Explore the sample dashboard
+          </button>
         </div>
 
-        {/* Card */}
-        <div className="rounded-2xl bg-white p-8 shadow-2xl">
-          <h2 className="mb-6 text-xl font-semibold text-gray-900">Sign in</h2>
+        <details className="rounded-2xl bg-white p-8 shadow-2xl">
+          <summary className="cursor-pointer text-sm font-semibold text-gray-900">Account sign-in</summary>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
               <label htmlFor="username" className="block text-sm font-medium text-gray-700">
                 Username
@@ -96,7 +92,6 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={loading}
-                placeholder="admin"
                 className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-60"
               />
             </div>
@@ -130,55 +125,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Demo credentials hint */}
-          <div className="mt-6 rounded-lg bg-gray-50 p-3">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
-              Demo credentials
-            </p>
-            <div className="space-y-1.5 text-xs text-gray-600">
-              <div className="flex items-center justify-between">
-                <span>
-                  <code className="font-semibold text-gray-800">admin</code> /
-                  InsightHub@Admin2024!
-                </span>
-                <span className="rounded bg-blue-100 px-1.5 py-0.5 text-blue-600">Admin</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>
-                  <code className="font-semibold text-gray-800">analyst</code> /
-                  InsightHub@Analyst2024!
-                </span>
-                <span className="rounded bg-violet-100 px-1.5 py-0.5 text-violet-600">
-                  Analyst
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>
-                  <code className="font-semibold text-gray-800">viewer</code> /
-                  InsightHub@Viewer2024!
-                </span>
-                <span className="rounded bg-gray-100 px-1.5 py-0.5 text-gray-500">Viewer</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Guest / offline access — lives outside the white card */}
-        <div className="mt-4 text-center">
-          <div className="mb-3 flex items-center gap-3">
-            <hr className="flex-1 border-slate-600/50" />
-            <span className="text-xs text-slate-500">or</span>
-            <hr className="flex-1 border-slate-600/50" />
-          </div>
-          <button
-            type="button"
-            onClick={handleGuestLogin}
-            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-300 backdrop-blur-sm transition-colors hover:bg-white/10 hover:text-white"
-          >
-            Explore as Guest
-            <span className="ml-2 text-xs font-normal opacity-60">(sample data · no backend needed)</span>
-          </button>
-        </div>
+        </details>
       </div>
     </div>
   )

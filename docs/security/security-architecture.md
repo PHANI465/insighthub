@@ -293,9 +293,9 @@ Role is embedded in the token — no database lookup on every request. The token
 
 | Username | Password                  | Role    |
 |----------|---------------------------|---------|
-| admin    | `InsightHub@Admin2024!`   | Admin   |
-| analyst  | `InsightHub@Analyst2024!` | Analyst |
-| viewer   | `InsightHub@Viewer2024!`  | Viewer  |
+| admin    | `the configured seed password`   | Admin   |
+| analyst  | `the configured seed password` | Analyst |
+| viewer   | `the configured seed password`  | Viewer  |
 
 Passwords are stored as bcrypt hashes (cost factor 12) in `dbo.AppUsers.PasswordHash`.
 

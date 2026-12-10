@@ -24,9 +24,9 @@ I built InsightHub as a portfolio project to demonstrate an end-to-end Azure dat
 
 | Username | Password | Role | What you can see |
 |----------|----------|------|-----------------|
-| `admin` | `InsightHub@Admin2024!` | Admin | Everything including AI Insights generation |
-| `analyst` | `InsightHub@Analyst2024!` | Analyst | Dashboard · Customers · Support · Knowledge Search |
-| `viewer` | `InsightHub@Viewer2024!` | Viewer | Executive Dashboard · AI Insights (read-only) |
+| `admin` | `the configured seed password` | Admin | Everything including AI Insights generation |
+| `analyst` | `the configured seed password` | Analyst | Dashboard · Customers · Support · Knowledge Search |
+| `viewer` | `the configured seed password` | Viewer | Executive Dashboard · AI Insights (read-only) |
 
 **Backend offline?** Click "Explore as Guest" on the login page to see the full UI with sample data — no backend needed.
 
@@ -259,7 +259,7 @@ Open http://localhost:3000
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"InsightHub@Admin2024!"}' \
+  -d '{"username":"admin","password":"the configured seed password"}' \
   | python -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
 
 curl -X POST http://localhost:8000/api/insights/generate \
@@ -276,9 +276,9 @@ Or just log in as admin in the browser and click **Generate Insights** on the AI
 
 | Username | Password | Role | Pages Accessible |
 |----------|----------|------|-----------------|
-| `admin` | `InsightHub@Admin2024!` | Admin | All + Generate Insights |
-| `analyst` | `InsightHub@Analyst2024!` | Analyst | Dashboard · Customers · Support · Search |
-| `viewer` | `InsightHub@Viewer2024!` | Viewer | Dashboard · Insights |
+| `admin` | `the configured seed password` | Admin | All + Generate Insights |
+| `analyst` | `the configured seed password` | Analyst | Dashboard · Customers · Support · Search |
+| `viewer` | `the configured seed password` | Viewer | Dashboard · Insights |
 
 ---
 

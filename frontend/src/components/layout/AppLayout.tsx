@@ -50,7 +50,7 @@ export default function AppLayout({ minRole = 'Viewer' }: Props) {
             <span role="img" aria-label="warning" className="text-base">⚠️</span>
             <span>
               Guest Mode — showing sample data.{' '}
-              <span className="font-normal opacity-80">Backend is offline.</span>
+              <span className="font-normal opacity-80">Connected features require an account.</span>
             </span>
           </div>
         )}

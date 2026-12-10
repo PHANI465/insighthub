@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://insighthub-five.vercel.app/sitemap.xml

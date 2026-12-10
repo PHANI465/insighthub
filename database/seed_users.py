@@ -4,11 +4,10 @@ database/seed_users.py
 Creates three demo users in dbo.AppUsers with bcrypt-hashed passwords.
 Run this ONCE after deploying 06_app_users.sql.
 
-Demo credentials (change in production!)
-──────────────────────────────────────────
-  Admin:    admin / InsightHub@Admin2024!
-  Analyst:  analyst / InsightHub@Analyst2024!
-  Viewer:   viewer / InsightHub@Viewer2024!
+Local seed accounts
+
+Set SEED_ADMIN_PASSWORD, SEED_ANALYST_PASSWORD and SEED_VIEWER_PASSWORD before running this script.
+Use different passwords for the three accounts.
 
 Usage
 ─────
@@ -41,19 +40,19 @@ DEMO_USERS = [
     {
         "username": "admin",
         "email":    "admin@insighthub.com",
-        "password": "InsightHub@Admin2024!",
+        "password_env": "SEED_ADMIN_PASSWORD",
         "role":     "Admin",
     },
     {
         "username": "analyst",
         "email":    "analyst@insighthub.com",
-        "password": "InsightHub@Analyst2024!",
+        "password_env": "SEED_ANALYST_PASSWORD",
         "role":     "Analyst",
     },
     {
         "username": "viewer",
         "email":    "viewer@insighthub.com",
-        "password": "InsightHub@Viewer2024!",
+        "password_env": "SEED_VIEWER_PASSWORD",
         "role":     "Viewer",
     },
 ]
@@ -83,6 +82,7 @@ def _build_conn_str() -> str:
 
 
 def seed_users(force: bool = False) -> None:
+    passwords = {user["username"]: _require_env(user["password_env"]) for user in DEMO_USERS}
     log.info("Connecting to Azure SQL …")
     conn = pyodbc.connect(_build_conn_str(), autocommit=True)
     cursor = conn.cursor()
@@ -99,7 +99,7 @@ def seed_users(force: bool = False) -> None:
             log.info("  – User '%s' already exists — skipping (use --force to overwrite)", user["username"])
             continue
 
-        hashed = _pwd.hash(user["password"])
+        hashed = _pwd.hash(passwords[user["username"]])
 
         if exists and force:
             cursor.execute(
@@ -120,10 +120,6 @@ def seed_users(force: bool = False) -> None:
     cursor.close()
     conn.close()
     log.info("Seed complete.")
-    log.info("")
-    log.info("Demo credentials:")
-    for u in DEMO_USERS:
-        log.info("  %-10s  password: %s", u["username"], u["password"])
 
 
 if __name__ == "__main__":
